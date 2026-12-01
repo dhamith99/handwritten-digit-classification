@@ -49,3 +49,21 @@ def test_model_evaluation():
 
     for value in metrics.values():
         assert 0 <= value <= 1
+
+def test_confusion_matrix(tmp_path, monkeypatch):
+    from src.evaluate_model import save_confusion_matrix
+
+    X, y = load_data()
+
+    X_train, X_test, y_train, y_test = split_data(X, y)
+
+    model = train_model(X_train, y_train)
+
+    monkeypatch.chdir(tmp_path)
+
+    output_path = save_confusion_matrix(
+        model, X_test, y_test
+    )
+
+    assert output_path.exists()
+    assert output_path.stat().st_size > 0
