@@ -1,6 +1,9 @@
 from src.data_loader import load_data, split_data
 from src.train_model import train_model, save_model
-from src.evaluate_model import evaluate_model
+from src.evaluate_model import (
+    evaluate_model,
+    save_confusion_matrix
+)
 
 
 def main():
@@ -36,6 +39,13 @@ def main():
     model_path = save_model(model)
 
     print(f"\nModel saved to: {model_path}")
+
+    # Step 6: Generate confusion matrix
+    matrix_path = save_confusion_matrix(
+        model, X_test, y_test
+    )
+
+    print(f"Confusion matrix saved to: {matrix_path}")
     print("Pipeline completed successfully.")
 
 
